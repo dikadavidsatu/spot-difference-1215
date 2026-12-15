@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight Harbor — a spot-the-difference hunt</title>
+<meta name="description" content="Twinlight Harbor is an original spot-the-difference game: five hand-drawn scenes, two near-identical pictures each, and a clock that will not wait.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ======= top bar: level, counter, clock, score ======= -->
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-mark" aria-hidden="true"></span>
+      <div>
+        <div id="brand-name">Twinlight Harbor</div>
+        <div id="level-name">Spot the difference</div>
+      </div>
+    </div>
+
+    <div id="counter-box" title="Differences found and still to find">
+      <div id="pips" aria-hidden="true"></div>
+      <div id="counter-text"><strong id="found-count">0</strong> found · <strong id="remain-count">0</strong> to find</div>
+    </div>
+
+    <div id="clock-box">
+      <div id="clock-row"><span id="clock-icon" aria-hidden="true">◷</span><span id="clock-text">3:00</span></div>
+      <div id="clock-bar"><div id="clock-fill"></div></div>
+    </div>
+
+    <div id="score-box">
+      <div id="score-label">SCORE</div>
+      <div id="score-text">0</div>
+      <div id="combo-text"></div>
+    </div>
+
+    <div id="hearts-box" title="Mistakes left">
+      <div id="hearts"></div>
+      <div id="hearts-label">mistakes left</div>
+    </div>
+
+    <nav id="tools">
+      <button id="btn-hint" class="tool" title="Hint (H) — costs 50 points">💡 Hint <span id="hint-count">3</span></button>
+      <button id="btn-lens" class="tool" title="Magnifier lens (Z)">🔍 Lens</button>
+      <button id="btn-pause" class="tool" title="Pause (P)">⏸</button>
+      <button id="btn-mute" class="tool" title="Sound on/off (M)">🔊</button>
+      <button id="btn-restart" class="tool" title="Restart level (R)">↻</button>
+      <button id="btn-menu" class="tool" title="Back to the harbour map (Esc)">☰</button>
+    </nav>
+  </header>
+
+  <!-- ======= the two pictures ======= -->
+  <main id="stage">
+    <figure class="panel-card" id="card-left">
+      <figcaption><span class="panel-tag tag-a">A</span> The original</figcaption>
+      <canvas id="panel-left" width="1200" height="960"></canvas>
+    </figure>
+    <div id="divider" aria-hidden="true"><span>vs</span></div>
+    <figure class="panel-card" id="card-right">
+      <figcaption><span class="panel-tag tag-b">B</span> The twin — <em>something changed…</em></figcaption>
+      <canvas id="panel-right" width="1200" height="960"></canvas>
+    </figure>
+  </main>
+
+  <footer id="statusbar">
+    <div id="message">Click a difference in either picture.</div>
+    <div id="keys-hint">Mouse click · Arrow keys + Space · <b>H</b> hint · <b>Z</b> lens · <b>P</b> pause · <b>M</b> mute</div>
+  </footer>
+
+  <!-- ======= title / level map ======= -->
+  <section id="screen-title" class="screen">
+    <div class="title-inner">
+      <div class="title-kicker">A SPOT-THE-DIFFERENCE HUNT IN FIVE PICTURES</div>
+      <h1>Twinlight <span>Harbor</span></h1>
+      <p class="title-sub">Every picture in the harbour has a twin — and the twin is never quite
+        the same. Study both, click what changed in either one, and clear each scene
+        before the clock runs out. Wrong clicks cost a heart and five seconds.</p>
+      <div id="level-cards"></div>
+      <div class="title-foot">
+        <button id="btn-play" class="big-btn">▶&nbsp; Start the hunt</button>
+        <div id="title-best"></div>
+      </div>
+      <p class="title-keys">Mouse or arrow keys + Space to mark a find · H hint · Z magnifier · P pause · M mute</p>
+    </div>
+  </section>
+
+  <!-- ======= pause ======= -->
+  <section id="screen-pause" class="screen hidden">
+    <div class="sheet">
+      <h2>Paused</h2>
+      <p>The harbour holds its breath. The clock is stopped.</p>
+      <button id="btn-resume" class="big-btn">▶&nbsp; Keep looking</button>
+      <button id="btn-pause-menu" class="ghost-btn">Back to the map</button>
+    </div>
+  </section>
+
+  <!-- ======= level complete ======= -->
+  <section id="screen-complete" class="screen hidden">
+    <div class="sheet">
+      <div class="sheet-kicker" id="complete-kicker">PICTURE CLEARED</div>
+      <h2 id="complete-title">Harbor at Dawn</h2>
+      <div id="complete-stars" aria-hidden="true"></div>
+      <table id="complete-rows"></table>
+      <button id="btn-next" class="big-btn">Next picture →</button>
+      <button id="btn-replay" class="ghost-btn">Replay this one</button>
+      <button id="btn-complete-menu" class="ghost-btn">Back to the map</button>
+    </div>
+  </section>
+
+  <!-- ======= time up / hearts out ======= -->
+  <section id="screen-over" class="screen hidden">
+    <div class="sheet">
+      <div class="sheet-kicker warn" id="over-kicker">OUT OF TIME</div>
+      <h2 id="over-title">The twin keeps its secrets</h2>
+      <p id="over-text"></p>
+      <button id="btn-retry" class="big-btn">↻&nbsp; Try again</button>
+      <button id="btn-over-menu" class="ghost-btn">Back to the map</button>
+    </div>
+  </section>
+
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
